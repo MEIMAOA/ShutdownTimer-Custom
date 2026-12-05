@@ -215,7 +215,7 @@ namespace ShutdownTimer.Services
                 result.ReleaseNotes = release.body ?? "";
 
                 // 渠道切换：当前构建所属渠道 ≠ 用户选择的渠道 → 允许双向切换（含降级）
-                string currentBuildChannel = BuildInfo.IsEducation ? ChannelEducation : ChannelOfficial;
+                string currentBuildChannel = BuildInfo.DefaultChannel;
                 string selectedChannel = AppConfig.Load().UpdateChannel ?? BuildInfo.DefaultChannel;
                 bool isChannelSwitch = !string.Equals(
                     currentBuildChannel, selectedChannel, StringComparison.OrdinalIgnoreCase);

@@ -75,19 +75,19 @@ namespace ShutdownTimer
             NavView.PaneOpened += (s, ev) => LocalizePaneToggle();
             NavView.PaneClosed += (s, ev) => LocalizePaneToggle();
 
-            // 教育分支版才显示"软件管控"入口
-            EducationNavItem.Visibility = BuildInfo.IsEducation
+            // 教育分支版/定制版显示"软件管控"入口
+            EducationNavItem.Visibility = BuildInfo.HasEduFeatures
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
             // 自定时：程序自己计时，到点执行关机/重启/休眠
             SetupScheduleTimer();
 
-            // 教育分支版：启动软件拦截
+            // 教育分支版/定制版：启动软件拦截
             try { SoftwareBlocker.Start(); } catch { }
 
-            // 教育分支版：全局 Alt+L 退出
-            if (BuildInfo.IsEducation)
+            // 教育分支版/定制版：全局 Alt+L 退出
+            if (BuildInfo.HasEduFeatures)
             {
                 try
                 {
