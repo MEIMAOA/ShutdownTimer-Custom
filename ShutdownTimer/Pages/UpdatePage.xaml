@@ -68,6 +68,10 @@
                                  Content="教育分支版（含软件管控功能）"
                                  GroupName="UpdateChannel"
                                  Checked="Channel_Changed"/>
+                    <RadioButton x:Name="CustomChannelRadio"
+                                 Content="定制版（需激活密钥）"
+                                 GroupName="UpdateChannel"
+                                 Checked="Channel_Changed"/>
                 </StackPanel>
             </Border>
 
